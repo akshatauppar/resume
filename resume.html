@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Resume</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+<nav>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="resume.html" class="active">Resume</a></li>
+        <li><a href="biodata.html">Bio-data</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+    <h1>Resume</h1>
+    <div id="resume-content" style="display: flex; flex-direction: column; align-items: center; gap: 32px; width: 100%; max-width: 800px; margin: 0 auto;">
+        <table style="margin: 0 auto 18px auto; max-width: 480px; width: 100%;">
+            <tr><th style="width: 38%;">Name</th><td>Akshata Uppar</td></tr>
+            <tr><th>Location</th><td>Bangalore</td></tr>
+            <tr><th>Email</th><td><a href="mailto:upparakshata2@gmail.com">upparakshata2@gmail.com</a></td></tr>
+            <tr><th>Phone</th><td><a href="tel:7676230898">7676230898</a></td></tr>
+            <tr><th>LinkedIn</th><td><a href="https://linkedin.com/in/akshata-uppar" target="_blank">linkedin.com/in/akshata-uppar</a></td></tr>
+            <tr><th>GitHub</th><td><a href="https://github.com/akshata-uppar" target="_blank">github.com/akshata-uppar</a></td></tr>
+        </table>
+        <div style="max-width: 700px; width: 100%; text-align: left;">
+            <h2 style="text-align: center;">Education</h2>
+            <ul style="margin-bottom: 24px;">
+                <li><strong>Govt Polytechnic Vijaypura</strong>Diploma<br>May 2021 – june 2023 | CGPA: 9.33</li>
+                <li><strong>Bangalore Institute of Technology</strong> (Bachelor of Engineering in Computer Science)<br>August 2024 – present | CGPA: 7.93</li>
+            </ul>
+            <h2 style="text-align: center;">Projects</h2>
+            <ul style="margin-bottom: 24px;">
+                <li><strong>Carpool – Passenger Ride-Sharing Platform:</strong> Full-stack web app to connect drivers and passengers, reduce traffic congestion, and promote eco-friendly rides.<br><em>Technologies:</em> HTML, CSS, JavaScript, Express.js, MongoDB, REST API</li>
+                <li><strong>Food Delivery Application:</strong> Full-stack food delivery app for online ordering, dynamic pricing, and real-time updates.<br><em>Technologies:</em> HTML, CSS, JavaScript, MongoDB, REST API</li>
+                <li><strong>Mental Health Detection Website:</strong> Mental wellness assessment platform with real-time evaluation and personalized insights.<br><em>Technologies:</em> React.js, MongoDB, HTML, CSS, JavaScript, Python</li>
+            </ul>
+             
+            <h2 style="text-align: center;">Skills</h2>
+            <ul style="margin-bottom: 24px;">
+                <li><strong>Languages:</strong> C++, C, Python, Java</li>
+                <li><strong>Web Technologies:</strong> HTML, CSS, JavaScript, API</li>
+                <li><strong>Frameworks:</strong> React.js, Node.js</li>
+                <li><strong>Tools:</strong> Git, Postman</li>
+                <li><strong>CS Fundamentals:</strong> Data Structures and Algorithms, OOP, OS, DBMS</li>
+            </ul>
+             
+        </div>
+        <button class="download-btn" onclick="downloadResumePDF()">Download as PDF</button>
+    </div>
+</div>
+<script>
+function downloadResumePDF() {
+    var element = document.getElementById('resume-content');
+    html2pdf().set({
+        margin: [0.5, 0.5, 0.5, 0.5],
+        filename: 'resume.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
+        jsPDF: { unit: 'in', format: 'a3', orientation: 'portrait' },
+        pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+    }).from(element).save();
+}
+</script>
+
+</body>
+</html>
